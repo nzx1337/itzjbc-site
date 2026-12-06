@@ -1,541 +1,80 @@
-"use client";
+import type { Metadata } from "next";
+import Image from "next/image";
 
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  ShieldCheck,
-  Network,
-  Server,
-  Mail,
-  CheckCircle2,
-  Cloud,
-  MapPin,
-  BriefcaseBusiness,
-  Layers3,
-  Activity,
-} from "lucide-react";
+export const metadata: Metadata = {
+  title: "Joshua Boswell-Childs | Network & Security Engineer",
+  description: "Professional portfolio of Joshua Boswell-Childs, a New Zealand network and security engineer specialising in enterprise infrastructure, cybersecurity and independent technical research.",
+};
+
+const linkedin = "https://www.linkedin.com/in/joshua-b-49940328b/";
+const email = "itzjbc@gmail.com";
+const capabilities = [
+  { title: "Network & security engineering", description: "Enterprise firewall administration, network segmentation, routing, secure remote access and multifactor authentication.", tools: "FortiGate · IPsec · VLANs · Entra ID" },
+  { title: "Infrastructure & virtualisation", description: "Maintaining resilient Windows and Linux environments, virtual infrastructure, backups, upgrades and service availability.", tools: "Windows Server · Linux · Hyper-V · VMware · Proxmox" },
+  { title: "Cybersecurity operations", description: "Security hardening, endpoint protection, incident investigation, vulnerability remediation and audit follow-up.", tools: "CrowdStrike · Security monitoring · Risk remediation" },
+  { title: "Cloud & identity", description: "Administration of Microsoft 365 and hybrid identity environments, including access controls and secure service integration.", tools: "Microsoft 365 · Entra ID · Active Directory · Azure" },
+  { title: "Automation & observability", description: "Developing repeatable operational workflows, monitoring infrastructure health, and turning telemetry into actionable information.", tools: "PowerShell · Python · Docker · Monitoring" },
+  { title: "Engineering governance", description: "Documented changes, risk assessment, validation, rollback planning and practical communication with technical and non-technical stakeholders.", tools: "Change management · Documentation · Assurance" },
+];
+const lab = [
+  { title: "Multi-host infrastructure", description: "Three dedicated hosts running Hyper-V, Ubuntu Server and Proxmox VE, supported by a separate workstation and containerised services." },
+  { title: "Network security", description: "A physical FortiGate firewall and managed switching provide a dedicated lab boundary, network segmentation and controlled access between environments." },
+  { title: "Identity & certificate trust", description: "A two-tier public key infrastructure (PKI) built with Smallstep, internal certificate trust and automated certificate renewal for supported services." },
+  { title: "Observability & automation", description: "Centralised hardware telemetry, custom health thresholds, service monitoring, dashboards and automated operational workflows across hosts." },
+  { title: "Self-hosted services", description: "Docker-based services, reverse proxying, internal DNS filtering, encrypted remote access and application lifecycle management." },
+  { title: "Operational discipline", description: "Asset inventories, a master assurance record, change logs, backup planning and verification. I treat the lab as a real engineering environment, not just a collection of devices." },
+];
+const nav = [["Experience", "experience"], ["Projects", "projects"], ["Capabilities", "capabilities"], ["Goals", "goals"], ["Contact", "contact"]];
+
+function SectionTitle({ number, label, title, description }: { number: string; label: string; title: string; description?: string }) {
+  return <div className="mb-9 max-w-3xl"><div className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.18em] text-[#456654]"><span>{number}</span><span className="h-px w-8 bg-[#9aaca0]"/><span>{label}</span></div><h2 className="font-serif text-4xl leading-tight tracking-[-.045em] sm:text-5xl">{title}</h2>{description && <p className="mt-4 max-w-2xl text-base leading-7 text-[#526159]">{description}</p>}</div>;
+}
+function Tag({ children }: { children: React.ReactNode }) { return <span className="rounded-full border border-[#cbd6cc] px-3 py-1 text-xs font-medium text-[#365747]">{children}</span>; }
 
 export default function Home() {
-  const email = "itzjbc@gmail.com";
-  const linkedinUrl = "https://www.linkedin.com/in/joshua-b-49940328b/";
-
-  const expertise = [
-    { label: "Network Security", value: "90%" },
-    { label: "Microsoft 365", value: "85%" },
-    { label: "Active Directory", value: "85%" },
-    { label: "Endpoint Security", value: "85%" },
-    { label: "Windows Server", value: "80%" },
-    { label: "Firewall / VPN", value: "85%" },
-    { label: "Threat Detection", value: "90%" },
-    { label: "PowerShell & Automation", value: "85%" },
-  ];
-
-  const experience = [
-    {
-      icon: Network,
-      title: "Network & Security Engineering",
-      text: "Designing, implementing and securing networks, firewalls and VPN solutions.",
-    },
-    {
-      icon: Server,
-      title: "Systems Administration",
-      text: "Windows Server, Active Directory, Group Policy, backups and patching at scale.",
-    },
-    {
-      icon: Layers3,
-      title: "Microsoft 365 Specialist",
-      text: "Administering, securing and optimising Microsoft 365 environments.",
-    },
-    {
-      icon: Cloud,
-      title: "Cloud & Hybrid Environments",
-      text: "Azure, hybrid infrastructure and secure cloud deployments.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Cyber Security Focus",
-      text: "Threat detection, risk mitigation and building robust security strategies.",
-    },
-    {
-      icon: Activity,
-      title: "Proactive Advisor",
-      text: "Analytical mindset with a passion for making technology secure and reliable.",
-    },
-  ];
-
-  const labTools = [
-    {
-      name: "Proxmox VE",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/proxmox/proxmox-original.svg",
-    },
-    {
-      name: "Windows Server",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg",
-    },
-    {
-      name: "pfSense",
-      icon: "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/pfsense.svg",
-    },
-    {
-      name: "Ubuntu / Linux",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-original.svg",
-    },
-    {
-      name: "Docker",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
-    },
-    {
-      name: "Microsoft 365 Lab",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg",
-    },
-    {
-      name: "Unraid",
-      icon: "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/unraid.svg",
-    },
-    {
-      name: "Azure Learning",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg",
-    },
-  ];
-
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(0,136,255,0.35),transparent_35%),radial-gradient(circle_at_30%_0%,rgba(14,165,233,0.16),transparent_40%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(2,6,23,0.2),rgba(2,6,23,0.95))]" />
-        <div className="absolute right-[28%] top-24 h-52 w-52 rounded-full border border-cyan-400/30 bg-cyan-400/5 shadow-[0_0_100px_rgba(14,165,233,0.5)]" />
-
-        <div className="relative mx-auto max-w-7xl px-6 py-8 lg:px-8 lg:py-14">
-          <div className="mb-12 flex items-center">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/60 bg-cyan-400/10 text-sm font-bold text-white shadow-[0_0_30px_rgba(14,165,233,0.25)]">
-                JBC
-              </div>
-              <div>
-                <div className="text-xl font-bold tracking-tight">ITZJBC</div>
-                <div className="text-xs uppercase tracking-[0.28em] text-slate-400">
-                  IT & Cyber Security
-                </div>
-              </div>
-            </div>
+    <main id="top" className="min-h-screen bg-[#f6f5ef] text-[#172a22] [font-family:var(--font-geist-sans),Arial,sans-serif] selection:bg-[#d7e5d2] selection:text-[#172a22]">
+      <a href="#experience" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
+      <header className="sticky top-0 z-30 border-b border-[#d9ded4] bg-[#f6f5ef]/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4 sm:px-8">
+          <a href="#top" className="flex items-center gap-3 font-bold tracking-tight"><span className="grid h-9 w-9 place-items-center rounded-md bg-[#254b3a] text-sm text-white">JBC</span><span>itzjbc<span className="text-[#62836d]">.</span></span></a>
+          <nav aria-label="Main navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#42574a] sm:text-sm">{nav.map(([name,id]) => <a key={id} href={`#${id}`} className="transition-colors hover:text-[#142b20] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">{name}</a>)}</nav>
+        </div>
+      </header>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <section className="grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.3fr_.8fr] lg:gap-20">
+          <div><div className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.17em] text-[#456654]"><span className="h-2 w-2 rounded-full bg-[#62836d]"/>Southland, New Zealand · Professional portfolio</div>
+            <h1 className="font-serif text-[clamp(2.7rem,5.5vw,5.1rem)] leading-[1.02] tracking-[-.055em]">Joshua<br className="hidden sm:block"/> Boswell-Childs<span className="text-[#62836d]">.</span></h1>
+            <p className="mt-5 text-xl font-semibold tracking-tight text-[#365747] sm:text-2xl">Network & Security Engineer</p>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-[#526159]">I build, secure and maintain resilient technology environments. With over a decade in IT, I bring hands-on engineering experience, a practical approach to risk, and a commitment to continuous improvement.</p>
+            <div className="mt-8 flex flex-wrap gap-3"><a href="#projects" className="rounded-md bg-[#254b3a] px-5 py-3 text-sm font-semibold text-white hover:bg-[#193a2a]">Explore my work <span aria-hidden="true">↘</span></a><a href={linkedin} target="_blank" rel="noopener noreferrer" className="rounded-md border border-[#a6b8aa] px-5 py-3 text-sm font-semibold hover:bg-[#e6ebe2]">LinkedIn ↗</a><a href={`mailto:${email}`} className="rounded-md px-4 py-3 text-sm font-semibold underline underline-offset-4">Email me</a></div>
           </div>
-
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.95fr]">
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <h1 className="max-w-3xl text-5xl font-black uppercase leading-tight tracking-[0.14em] sm:text-6xl lg:text-7xl">
-                Joshua
-                <br />
-                Boswell-Childs
-              </h1>
-
-              <p className="mt-5 text-2xl font-semibold text-cyan-400">
-                IT & Cyber Security Professional
-              </p>
-
-              <p className="mt-5 max-w-xl text-base leading-8 text-slate-300">
-                Over 10 years of experience in IT infrastructure, networking,
-                system administration and security. Passionate about building
-                secure systems, protecting organisations, and continuously
-                advancing my skills in cyber security and threat defence.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="mailto:itzjbc@gmail.com"
-                  className="inline-flex items-center rounded-none border border-cyan-400/40 bg-cyan-500/10 px-7 py-4 text-base font-medium text-white transition hover:bg-cyan-500/20"
-                >
-                  <Mail className="mr-2 h-5 w-5" /> Email Me
-                </a>
-
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center rounded-none border border-cyan-400/40 bg-cyan-500/10 px-7 py-4 text-base font-medium text-white transition hover:bg-cyan-500/20"
-                >
-                  <span className=" inline-flex items-center justify-center rounded bg-cyan-400/10 px-1 font-bold text-cyan-300">in</span> LinkedIn
-                </a>
-              </div>
-
-              <div className="mt-10 grid max-w-2xl gap-5 sm:grid-cols-3">
-                <div className="flex items-center gap-3">
-                  <ShieldCheck className="h-7 w-7 text-cyan-400" />
-                  <div>
-                    <div className="font-semibold">10+</div>
-                    <div className="text-sm text-slate-400">
-                      Years Experience
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <MapPin className="h-7 w-7 text-cyan-400" />
-                  <div>
-                    <div className="font-semibold">New Zealand</div>
-                    <div className="text-sm text-slate-400">
-                      Based: Southland
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <BriefcaseBusiness className="h-7 w-7 text-cyan-400" />
-                  <div>
-                    <div className="font-semibold">Open to</div>
-                    <div className="text-sm text-slate-400">Opportunities</div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.12 }}
-              className="relative"
-            >
-              <div className="absolute inset-0 rounded-full bg-cyan-500/10 blur-3xl" />
-
-              <img
-                src="/josh-profile.png"
-                alt="Joshua Boswell-Childs"
-                className="relative mx-auto max-h-[520px] w-full max-w-md rounded-[2rem] object-cover object-top shadow-2xl ring-1 ring-cyan-400/20"
-              />
-
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="relative mx-auto mt-5 flex max-w-md items-center gap-4 rounded-2xl border border-cyan-400/30 bg-slate-950/80 p-5 shadow-[0_0_35px_rgba(14,165,233,0.18)] transition hover:bg-slate-900"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/10">
-                  <span className=" inline-flex items-center justify-center rounded bg-cyan-400/10 px-1 font-bold text-cyan-300">in</span>
-                </div>
-                <div>
-                  <div className="text-lg font-bold">LinkedIn Profile</div>
-                  <div className="text-sm text-slate-400">
-                    linkedin.com/in/joshua-b-49940328b
-                  </div>
-                </div>
-              </a>
-            </motion.div>
-          </div>
+          <figure className="mx-auto w-full max-w-sm lg:mx-0"><div className="overflow-hidden rounded-xl bg-[#dce6d8]"><Image src="/josh-profile.png" alt="Professional portrait of Joshua Boswell-Childs" width={640} height={640} priority className="aspect-square w-full object-cover object-top" /></div><figcaption className="mt-3 flex items-center justify-between gap-3 text-xs text-[#526159]"><span>Joshua Boswell-Childs</span><span>New Zealand</span></figcaption></figure>
+        </section>
+        <div className="grid grid-cols-1 divide-y divide-[#d9ded4] border-y border-[#d9ded4] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {[["10+", "Years in IT"], ["19", "Cybersecurity audit actions addressed"], ["2026", "Executive GEM Award"]].map(([value,label]) => <div key={label} className="py-6 sm:px-6 first:pl-0"><div className="font-serif text-4xl tracking-tight text-[#254b3a]">{value}</div><div className="mt-2 text-sm text-[#526159]">{label}</div></div>)}
         </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.4fr]">
-          <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
-              About Me
-            </p>
-
-            <h2 className="text-3xl font-bold tracking-tight">
-              Experience Summary
-            </h2>
-
-            <p className="mt-6 leading-8 text-slate-400">
-              I bring IT and cyber security expertise with a diverse skill set
-              in hands-on operational, engineering, infrastructure and cloud
-              environments, with a systematic, solution-driven mindset and a
-              focus on direct results.
-            </p>
-
-            <p className="mt-5 leading-8 text-slate-400">
-              My background includes experience in end-user support, IT
-              operations, server and network administration, network security,
-              Microsoft 365, cloud services and threat response.
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2">
-            {experience.map((item) => (
-              <div key={item.title} className="flex gap-4">
-                <item.icon className="mt-1 h-9 w-9 shrink-0 text-cyan-400" />
-                <div>
-                  <h3 className="font-bold text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {item.text}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-7xl gap-5 px-6 pb-14 lg:grid-cols-[0.85fr_1fr_0.85fr] lg:px-8">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.04]">
-          <div className="p-6">
-            <h3 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-cyan-400">
-              Core Expertise
-            </h3>
-
-            <div className="space-y-4">
-              {expertise.map((item) => (
-                <div key={item.label}>
-                  <div className="mb-2 flex justify-between text-sm text-slate-300">
-                    <span>{item.label}</span>
-                    <span>{item.value}</span>
-                  </div>
-
-                  <div className="h-1.5 rounded-full bg-slate-800">
-                    <div
-                      className="h-1.5 rounded-full bg-cyan-500"
-                      style={{ width: item.value }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-white/10 bg-white/[0.04]">
-          <div className="p-6">
-            <h3 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-cyan-400">
-              Cybersecurity Pathway
-            </h3>
-
-            <div className="space-y-7">
-              <div>
-                <h4 className="font-bold">Build Strong Foundations</h4>
-                <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Continuous focus on core networking, operating systems and
-                  core IT infrastructure.
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-bold">Expand Knowledge</h4>
-                <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Pursuing advanced learning and certifications in security,
-                  monitoring, threat detection and cloud technologies.
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-bold">Gain Real-World Experience</h4>
-                <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Applying skills in real environments, labs, home networks and
-                  open learning.
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-bold">Make an Impact</h4>
-                <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Helping improve cyber resilience and security in a way that
-                  supports safer business outcomes.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-white/10 bg-white/[0.04]">
-          <div className="p-6">
-            <h3 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-cyan-400">
-              Current Tools
-            </h3>
-
-            <div className="space-y-4 text-sm text-slate-300">
-              {[
-                "Security Operations (SOC)",
-                "Threat Detection & Response",
-                "Incident Handling",
-                "Security Engineering",
-                "Cloud Security",
-                "Penetration Testing",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <CheckCircle2 className="h-4 w-4 text-cyan-400" />
-                  {item}
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 border-t border-cyan-400/25 pt-6">
-              <h4 className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-400">
-                Long Term Goal
-              </h4>
-
-              <p className="mt-4 leading-7 text-slate-300">
-                To grow into a senior cyber security leader, strengthening
-                critical infrastructure, guiding secure decisions and embedding
-                security across systems, processes and teams.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 pb-14 lg:px-8">
-        <h3 className="text-xl font-bold uppercase tracking-[0.16em] text-cyan-400">
-          Home Lab & Personal Projects
-        </h3>
-
-        <p className="mt-3 text-slate-400">
-          Fun and hands-on home lab testing, learning and experimenting with
-          emerging technologies in a safe environment.
-        </p>
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          {labTools.map((tool) => (
-            <div
-              key={tool.name}
-              className="flex flex-col items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-center text-sm text-slate-200 transition hover:border-cyan-400/40 hover:bg-cyan-500/10"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/5 p-2">
-                <img
-                  src={tool.icon}
-                  alt={tool.name}
-                  className="h-9 w-9 object-contain"
-                />
-              </div>
-              <span>{tool.name}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-6 grid gap-4 md:grid-cols-4">
-          {[
-            {
-              title: "Virtualization Lab",
-              text: "Proxmox VE, VMs, containers and service hosting.",
-            },
-            {
-              title: "Network Lab",
-              text: "pfSense firewall, VLANs, VPNs and network security.",
-            },
-            {
-              title: "Microsoft 365 Lab",
-              text: "Testing tenants, compliance and automation.",
-            },
-            {
-              title: "Monitoring & Logging",
-              text: "Centralising logging, alerts and dashboards.",
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl border border-white/10 bg-white/[0.04]"
-            >
-              <div className="p-6">
-                <Server className="" />
-                <h4 className="text-lg font-bold">{item.title}</h4>
-                <p className="mt-3 text-sm leading-6 text-slate-400">
-                  {item.text}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 pb-16 lg:px-8">
-        <div className="grid grid-cols-2 gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-center md:grid-cols-5">
-          {[
-            ["10+", "Years of Experience"],
-            ["100+", "Systems Managed"],
-            ["50+", "Projects Completed"],
-            ["24/7", "Passion for Learning"],
-            ["100%", "Commitment to Security"],
-          ].map(([big, small]) => (
-            <div key={small} className="text-cyan-300">
-              <div className="text-3xl font-bold">{big}</div>
-              <div className="mt-1 text-sm text-slate-400">{small}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-7xl gap-5 px-6 pb-10 lg:grid-cols-3 lg:px-8">
-        <div className="flex min-h-[220px] flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-7">
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-400">
-              Get In Touch
-            </h3>
-
-            <h4 className="mt-4 text-3xl font-bold">Let’s Connect</h4>
-
-            <p className="mt-5 leading-7 text-slate-400">
-              I’m always open to discussing new opportunities, collaboration on
-              secure IT and innovative work toward a safer society.
-            </p>
-          </div>
-
-          <a
-            href="mailto:itzjbc@gmail.com"
-            className="mt-6 inline-flex w-full items-center rounded-none border border-cyan-400/40 bg-cyan-500/10 px-5 py-4 text-sm font-medium text-white transition hover:bg-cyan-500/20"
-          >
-            <Mail className="mr-3 h-5 w-5" />
-            <span>
-              <span className="block font-semibold">Email Me</span>
-              <span className="block text-slate-400">{email}</span>
-            </span>
-          </a>
-        </div>
-
-        <div className="flex min-h-[220px] flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.04] p-8">
-          <p className="text-2xl text-cyan-400">“</p>
-          <p className="text-xl leading-8 text-slate-300">
-            Technology is constantly evolving, and so am I. I’m committed to
-            building a secure digital future.
-          </p>
-          <p className="mt-6 text-sm text-slate-500">
-            — Joshua Boswell-Childs
-          </p>
-        </div>
-
-        <div className="flex min-h-[220px] flex-col justify-center rounded-2xl border border-cyan-400/20 bg-white/[0.04] p-8">
-          <MapPin className="mb-5 h-10 w-10 text-cyan-400" />
-          <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-400">
-            Location
-          </h3>
-          <h4 className="mt-4 text-3xl font-bold text-white">
-            New Zealand Based
-          </h4>
-          <p className="mt-5 leading-7 text-slate-400">
-            Based in Southland, New Zealand, with a strong focus on IT infrastructure, cyber security, secure systems and continuous technical growth.
-          </p>
-        </div>
-      </section>
-
-      <footer className="border-t border-white/10 px-6 py-6 text-sm text-slate-500">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 md:flex-row">
-          <div>© {new Date().getFullYear()} ITZJBC. All rights reserved.</div>
-
-          <div className="flex items-center gap-2">
-            <Mail className="h-4 w-4 text-cyan-400" />
-            <a href="mailto:itzjbc@gmail.com" className="hover:text-cyan-300">
-              {email}
-            </a>
-          </div>
-
-          <a
-            href={linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 hover:text-cyan-300"
-          >
-            <span className=" inline-flex items-center justify-center rounded bg-cyan-400/10 px-1 font-bold text-cyan-300">in</span>
-            linkedin.com/in/joshua-b-49940328b
-          </a>
-        </div>
-      </footer>
+        <section id="experience" className="scroll-mt-32 py-16 sm:py-20">
+          <SectionTitle number="01" label="Experience" title="Practical engineering. Real outcomes." description="My career has developed from IT support and systems administration into enterprise infrastructure, network engineering and cybersecurity."/>
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_.8fr]"><article className="rounded-xl border border-[#d9ded4] bg-[#fffefa] p-6 sm:p-8"><p className="text-xs font-semibold uppercase tracking-[.14em] text-[#456654]">Current role · July 2025–present</p><h3 className="mt-3 text-2xl font-semibold tracking-tight">Network & Security Engineer</h3><p className="mt-1 font-medium text-[#456654]">Environment Southland</p><p className="mt-5 leading-7 text-[#526159]">Working within a regional council technology team, supporting secure enterprise infrastructure and helping deliver reliable services. My work combines day-to-day operations with infrastructure improvement, security projects and technical problem-solving.</p><ul className="mt-5 list-disc space-y-3 pl-5 text-sm leading-6 text-[#405249]"><li>Enterprise network and firewall engineering, secure remote access and identity integration.</li><li>Cybersecurity remediation, endpoint protection, infrastructure monitoring and incident investigation.</li><li>Infrastructure upgrades, operational automation and documented change management.</li></ul></article><article className="rounded-xl bg-[#254b3a] p-6 text-[#f6f5ef] sm:p-8"><p className="text-xs font-semibold uppercase tracking-[.14em] text-[#c1d8c7]">Recognition · November 2026</p><h3 className="mt-3 font-serif text-3xl tracking-tight">Executive GEM Award</h3><p className="mt-5 leading-7 text-[#e0ece1]">Recognised for contributions to a cybersecurity improvement programme, addressing 19 audit actions in six weeks, including eight high-priority actions.</p><p className="mt-6 border-t border-white/20 pt-5 text-sm leading-6 text-[#c1d8c7]">An example of translating security findings into practical, prioritised improvements.</p></article></div>
+        </section>
+        <section id="projects" className="scroll-mt-32 border-t border-[#d9ded4] py-16 sm:py-20">
+          <SectionTitle number="02" label="Independent projects" title="I learn by building." description="My personal engineering projects extend beyond theory. They provide a hands-on environment to design, test, troubleshoot and operate technology outside my day-to-day role."/>
+          <article className="overflow-hidden rounded-2xl border border-[#cbd6cc] bg-[#fffefa]">
+            <div className="bg-[#e4ece1] p-6 sm:p-9"><div className="flex flex-wrap items-center justify-between gap-3"><p className="text-xs font-semibold uppercase tracking-[.15em] text-[#456654]">Flagship project / Ongoing</p><span className="rounded-full bg-[#254b3a] px-3 py-1 text-xs font-medium text-white">Personal infrastructure</span></div><div className="mt-5 grid items-center gap-6 md:grid-cols-[1.1fr_.9fr]"><div><h3 className="font-serif text-4xl tracking-[-.04em] sm:text-5xl">Enterprise Homelab</h3><p className="mt-4 leading-7 text-[#405249]">What began as a small Docker environment has grown into a multi-host lab for enterprise infrastructure, networking, cybersecurity, virtualisation and automation. Built with repurposed hardware and maintained around full-time work and family commitments.</p></div><div className="rounded-xl border border-[#bcccbf] bg-[#f6f5ef] p-5"><svg viewBox="0 0 300 145" role="img" aria-label="Conceptual homelab architecture with a firewall, managed network and three infrastructure hosts" className="w-full"><g stroke="#779584" strokeWidth="1.5" fill="none"><path d="M150 29V43M150 66V85M45 85H255M45 85V100M150 85V100M255 85V100"/></g><rect x="104" y="4" width="92" height="25" rx="5" fill="#254b3a"/><text x="150" y="20" fill="white" fontSize="9" textAnchor="middle">FIREWALL</text><rect x="95" y="43" width="110" height="23" rx="5" fill="#d1e0d1" stroke="#779584"/><text x="150" y="57" fill="#254b3a" fontSize="9" textAnchor="middle">MANAGED NETWORK</text>{[[45,"Hyper-V"],[150,"Ubuntu"],[255,"Proxmox"]].map(([x,label]) => <g key={label}><rect x={Number(x)-40} y="100" width="80" height="36" rx="5" fill="#254b3a"/><circle cx={Number(x)-29} cy="110" r="2.5" fill="#b9d7a6"/><text x={x} y="122" fontSize="10" textAnchor="middle" fill="white">{label}</text></g>)}</svg><p className="mt-2 text-center text-xs text-[#526159]">Conceptual architecture · sensitive details omitted</p></div></div></div>
+            <div className="grid gap-0 divide-y divide-[#d9ded4] sm:grid-cols-2 sm:divide-y-0">{lab.map((item) => <div key={item.title} className="border-b border-[#d9ded4] p-6 sm:p-8"><h4 className="font-semibold tracking-tight">{item.title}</h4><p className="mt-2 text-sm leading-6 text-[#526159]">{item.description}</p></div>)}</div><div className="flex flex-wrap gap-2 p-6 sm:p-8">{["FortiGate","Proxmox VE","Hyper-V","Ubuntu","Docker","Smallstep PKI","PowerShell","Python","Uptime Kuma","Nginx Proxy Manager"].map(t=><Tag key={t}>{t}</Tag>)}</div>
+            <div className="border-t border-[#d9ded4] px-6 py-5 text-sm leading-6 text-[#526159] sm:px-8"><strong className="text-[#254b3a]">Next areas of development:</strong> deeper security monitoring, storage resilience, recovery assurance and infrastructure automation.</div>
+          </article>
+          <article className="mt-7 overflow-hidden rounded-2xl bg-[#1c352b] text-[#f6f5ef]">
+            <div className="p-6 sm:p-9"><p className="text-xs font-semibold uppercase tracking-[.15em] text-[#c1d8c7]">Independent security research / December 2026</p><h3 className="mt-4 font-serif text-4xl tracking-[-.04em]">THREATLAB01</h3><p className="mt-2 text-lg font-medium text-[#c1d8c7]">Cyber deception & threat intelligence</p><p className="mt-5 max-w-3xl leading-7 text-[#e0ece1]">A provider-authorised, isolated internet-facing research environment that captures and analyses unsolicited activity. I built a sanitised collection pipeline, historical archive and geographic dashboard to compare activity across multiple services.</p><div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3">{[["42,000+","Exported events"],["10","Monitored TCP ports"],["29","Mapped country codes"]].map(([v,l])=><div key={l} className="rounded-lg border border-white/15 p-4"><div className="font-serif text-3xl text-[#e5f0df]">{v}</div><p className="mt-1 text-sm text-[#c1d8c7]">{l}</p></div>)}</div><p className="mt-3 text-xs text-[#c1d8c7]">Snapshot as at 6 December 2026. Events are not unique attacks; geography is estimated from source IP addresses.</p></div>
+            <div className="grid gap-5 border-t border-white/15 p-6 text-sm leading-6 text-[#e0ece1] sm:grid-cols-3 sm:p-9"><div><h4 className="mb-2 font-semibold text-white">Deception</h4>Simulated SSH and Telnet environments, an HTTP decoy and seven metadata-only TCP sensors. No genuine vulnerable services are exposed.</div><div><h4 className="mb-2 font-semibold text-white">Isolation</h4>Separate hosted environment, restricted outbound connectivity, isolated service accounts and resource safeguards.</div><div><h4 className="mb-2 font-semibold text-white">Analysis</h4>Automated sanitisation, deduplicated archival and protocol-coloured geographic visualisation. Research focuses on observable behaviour, not attribution.</div></div>
+          </article>
+        </section>
+        <section id="capabilities" className="scroll-mt-32 border-t border-[#d9ded4] py-16 sm:py-20"><SectionTitle number="03" label="Capabilities" title="Technical breadth, backed by experience." description="I value practical experience and measurable outcomes over arbitrary skill ratings."/><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{capabilities.map((item)=><article key={item.title} className="rounded-xl border border-[#d9ded4] bg-[#fffefa] p-6"><h3 className="text-lg font-semibold tracking-tight">{item.title}</h3><p className="mt-3 text-sm leading-6 text-[#526159]">{item.description}</p><p className="mt-5 border-t border-[#e2e5dd] pt-4 text-xs font-medium leading-6 text-[#456654]">{item.tools}</p></article>)}</div></section>
+        <section id="goals" className="scroll-mt-32 border-t border-[#d9ded4] py-16 sm:py-20"><SectionTitle number="04" label="Professional development" title="Where I’m heading."/><div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr]"><article className="rounded-xl bg-[#e4ece1] p-6 sm:p-8"><h3 className="font-serif text-3xl tracking-tight">Career ambitions</h3><p className="mt-4 leading-7 text-[#405249]">My long-term goal is to progress into senior network and cybersecurity engineering, security architecture and technical leadership. I want to combine strong hands-on engineering capability with strategic thinking, effective risk management and the ability to guide meaningful improvements.</p><p className="mt-4 leading-7 text-[#405249]">I am particularly interested in enterprise security maturity, resilient infrastructure, threat detection and helping organisations make secure technology decisions.</p></article><div className="space-y-4"><article className="rounded-xl border border-[#d9ded4] bg-[#fffefa] p-6"><p className="text-xs font-semibold uppercase tracking-[.14em] text-[#456654]">Certification & learning</p><h3 className="mt-2 font-semibold">Fortinet cybersecurity certification</h3><p className="mt-2 text-sm leading-6 text-[#526159]">NSE 3 achieved in November 2026. Further development interests include Fortinet network security, CompTIA Security+ and defensive security engineering.</p></article><article className="rounded-xl border border-[#d9ded4] bg-[#fffefa] p-6"><p className="text-xs font-semibold uppercase tracking-[.14em] text-[#456654]">Beyond technology</p><h3 className="mt-2 font-semibold">Volunteer firefighter</h3><p className="mt-2 text-sm leading-6 text-[#526159]">Serving my local community through volunteer firefighting, with a focus on teamwork, responsibility and continuous learning.</p></article></div></div></section>
+        <section id="contact" className="scroll-mt-32 mb-16 rounded-2xl bg-[#254b3a] p-7 text-white sm:p-12"><div className="grid items-center gap-8 md:grid-cols-[1fr_auto]"><div><p className="text-xs font-semibold uppercase tracking-[.16em] text-[#c1d8c7]">05 / Contact</p><h2 className="mt-4 font-serif text-4xl tracking-tight sm:text-5xl">Let’s connect.</h2><p className="mt-4 max-w-xl leading-7 text-[#e0ece1]">I welcome professional conversations about network engineering, cybersecurity, infrastructure and future opportunities. My CV is available on request.</p><a href={`mailto:${email}`} className="mt-4 inline-block break-all text-sm text-[#e0ece1] underline underline-offset-4">{email}</a></div><div className="flex flex-wrap gap-3 md:flex-col"><a href={`mailto:${email}`} className="rounded-md bg-[#f6f5ef] px-6 py-3 text-center text-sm font-semibold text-[#254b3a] hover:bg-white">Contact me ↗</a><a href={linkedin} target="_blank" rel="noopener noreferrer" className="rounded-md border border-[#b3cbb9] px-6 py-3 text-center text-sm font-semibold hover:bg-white/10">LinkedIn ↗</a></div></div></section>
+        <footer className="flex flex-wrap justify-between gap-4 border-t border-[#d9ded4] py-6 text-xs text-[#526159]"><span>© {new Date().getFullYear()} Joshua Boswell-Childs · ITZJBC</span><a href="#top" className="font-medium underline underline-offset-4">Back to top ↑</a></footer>
+      </div>
     </main>
   );
 }
-
-
-
-
-
-
-
-
